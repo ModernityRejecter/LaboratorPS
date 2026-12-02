@@ -2,25 +2,40 @@ import numpy as np
 import matplotlib.pyplot as plt
 import scipy as scp
 
-N = 100
-x = np.random.uniform(size = N)
-bloc = np.concatenate(np.ones(N // 3), np.zeros((N // 3) * 2))
-for i in range(3):
-    x = np.sum(np.resize(x, (1, len(x))) * x, axis = 0)
+x = np.random.uniform(size = 100)
 
+def conv(x, h):
+    N = len(x)
+    M = len(h)
+    
+    y = np.zeros(N + M - 1)
+    
+    for n in range(len(y)):
+        for k in range(M):
+            if n - k >= 0 and n - k < N:
+                y[n] += h[k] * x[n - k]
+    
+    return y
+
+# x <- x * x
 fig, axs = plt.subplots(4, figsize = (10, 10))
 
 for ax in axs:
-    ax.set_ylim(0, 1)
     ax.plot(x)
-    x = np.sum(np.resize(x, (1, len(x))) * x, axis = 0)
-
+    x = conv(x, x)
+    
 plt.show()
 
+# bloc <- bloc * bloc
 
-for ax in axs:
-    ax.set_ylim(0, 1)
+N = M = 100
+bloc = np.concatenate((np.ones(N // 3), np.zeros((N // 3) * 2)))
+
+fig2, axs2 = plt.subplots(4, figsize = (10, 10))
+
+for ax in axs2:
+
     ax.plot(bloc)
-    bloc = np.sum(np.resize(bloc, (1, len(bloc))) * bloc, axis = 0)
+    bloc = conv(bloc, bloc)
 
 plt.show()
