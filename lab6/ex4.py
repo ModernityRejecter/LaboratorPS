@@ -18,6 +18,13 @@ recv_x2 = np.fft.ifft(np.fft.fft(y) / np.fft.fft(x))
 corr2 = np.real(recv_x2)
 rec_d2 = (n - np.argmax(corr2)) % n
 
+fig, axs = plt.subplots(2, 1, figsize = (10, 10))
+
+axs[0].stem(corr1)
+axs[1].stem(corr2)
+plt.savefig("ex4.pdf")
+plt.show()
+
 print("d original:", d)
 print("d recuperat (inmultire):", rec_d1)
 print("d recuperat (impartire):", rec_d2)

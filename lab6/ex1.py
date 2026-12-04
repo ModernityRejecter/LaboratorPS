@@ -16,7 +16,7 @@ axs = axs.flat
 for i, ax in enumerate(axs):
     # primul subpunct
     ax.plot(t, x(t), color = 'black', linewidth = 1)
-    
+    ax.set_title(f"Fs = {frecvente[i]} hz")
     # al doilea subpunct
     N = int(np.floor(3 / Ts[i]))
     Tn = np.arange(-N, N + 1) * Ts[i]
@@ -32,5 +32,6 @@ for i, ax in enumerate(axs):
     # cand B depaseste jumatate din frecventa de esantionare a una din functiilor x[n]
     # reconstructia acesteia nu se mai suprapune functiei x(t)
     # testat cu B = 2 si B = 2.1 (diferenta e minora dar se observa reconstructia gresita a functiei)
+plt.savefig("ex1.pdf")
 plt.show()
 

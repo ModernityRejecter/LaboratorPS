@@ -24,6 +24,7 @@ for ax in axs:
     ax.plot(x)
     x = conv(x, x)
     
+plt.savefig("ex2a.pdf")
 plt.show()
 
 # bloc <- bloc * bloc
@@ -38,4 +39,5 @@ for ax in axs2:
     ax.plot(bloc)
     bloc = conv(bloc, bloc)
 
+plt.savefig("ex2b.pdf")
 plt.show()

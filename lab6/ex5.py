@@ -39,4 +39,5 @@ axs[1].set_title("Sinusoida x Hanning")
 axs[2].plot(t, rect_x)
 axs[2].set_title("Sinusoida x Rectangular")
 
+plt.savefig("ex5.pdf")
 plt.show()
