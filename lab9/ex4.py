@@ -11,6 +11,8 @@ for p in range(1, 21, 4): #pas mai mare
     for q in range(1, 21, 4):
         try:
             fit = ARIMA(x, order = (p, 0, q)).fit()
+            if np.mean((x - fit.fittedvalues) ** 2) > np.var(x): # model stricat, mai prost decat media
+                continue
             if fit.aic < best_aic:
                 best_aic = fit.aic
                 best_order = (p, 0, q)
